@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Створ — Планировщик</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/board.css"><script defer src="/static/board.js"></script>
+</head>
+<body><header><a class="brand" href="/"><img src="/static/mark.svg" width="32" height="32" alt="">Створ</a><div id="account" hidden><span id="avatar"></span><span id="username"></span><button id="logout" class="quiet">Выйти</button></div></header><p id="notice" role="alert" hidden></p><main>
+<div id="entry" hidden><aside class="date-sheet" aria-label="Календарь"><time id="stamp"><span id="month-year"></span><b id="day"></b><span id="weekday"></span></time>
+<div id="calendar" aria-hidden="true"></div>
+</aside><section id="auth" class="auth" hidden>
+<h1 id="auth-title">Вход в Створ</h1><p class="muted" id="auth-intro">Войдите, чтобы открыть свои задачи.</p>
+<form id="credentials"><label>Имя пользователя<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-z0-9_]+" title="3–32 символа: латинские строчные буквы, цифры и подчёркивание"></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+<button class="primary" id="sign">Войти</button></form>
+<a id="switch" href="/register">Создать аккаунт</a></section>
+</div>
+<section id="board" hidden>
+<div class="heading"><h1>Планировщик</h1><button id="create" class="primary">Новая задача</button></div>
+<section class="week" aria-label="Планирование по дням">
+<div class="week-bar"><b id="week-title"></b><div class="week-nav">
+<button id="prev-week" aria-label="Предыдущая неделя">←</button><button id="view-today">Сегодня</button><button id="next-week" aria-label="Следующая неделя">→</button></div></div>
+<div id="week-days"></div></section>
+<div class="workbar"><h2 id="scope">Все задачи</h2><button id="view-all" hidden>Сбросить дату</button>
+<div class="switch" aria-label="Вид задач"><button id="ledger" aria-pressed="true">Список</button><button id="kanban" aria-pressed="false">Колонки</button></div></div>
+<div class="filters"><input id="search" type="search" placeholder="Поиск задач…" aria-label="Поиск задач" maxlength="150">
+<select id="status-filter" aria-label="Фильтр по статусу"><option value="">Все статусы</option></select>
+<select id="priority-filter" aria-label="Фильтр по приоритету"><option value="">Любой приоритет</option></select></div>
+<form id="quick"><input id="quick-title" maxlength="150" aria-label="Название новой задачи" placeholder="Записать задачу…" required><button class="primary">Добавить</button></form>
+<section class="list" aria-label="Задачи"><div id="rows"></div><div class="empty" id="empty" hidden><h2 id="empty-title"></h2><p id="empty-text"></p></div>
+<nav id="pages" aria-label="Страницы" hidden><button id="prev">Назад</button><span id="page"></span><button id="next">Дальше</button></nav>
+</section><dl class="stats" id="stats" hidden>
+<div><dt>Всего задач</dt><dd id="total">—</dd></div>
+<div><dt>В работе</dt><dd id="progress">—</dd></div>
+<div><dt>Выполнено</dt><dd id="done">—</dd></div>
+</dl></section></main><dialog id="editor" aria-labelledby="dialog-title"><form id="task-form">
+<h2 id="dialog-title">Новая задача</h2>
+<label>Название<input name="title" maxlength="150" required placeholder="Что нужно сделать?"></label>
+<label>Описание<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+<div class="pair"><label>Статус<select name="status"></select></label><label>Приоритет<select name="priority"></select></label></div>
+<label>Срок выполнения<input name="due_date" type="date"></label>
+<p id="form-error" role="alert" hidden></p>
+<div class="actions"><button type="button" id="cancel">Отмена</button><button class="primary" id="save">Сохранить</button></div>
+</form></dialog>
+</body></html>
